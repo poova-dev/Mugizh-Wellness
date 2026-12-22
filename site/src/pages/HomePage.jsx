@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ShieldAlert, Sprout } from 'lucide-react';
 import Icon from '../components/Icon';
 import CtaBanner from '../components/CtaBanner';
+import { TextMorph } from '../components/TextMorph';
 import {
   SITE,
   WHO_WE_SUPPORT,
@@ -14,8 +15,24 @@ import {
   RESOURCES,
 } from '../data/siteContent';
 
+const HERO_MORPH_WORDS = ['flourish.', 'connect.', 'develop.', 'grow.'];
+
 export default function HomePage() {
   const flagship = PROGRAMMES[0];
+  const [wordIndex, setWordIndex] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const timer = window.setInterval(() => {
+      setWordIndex((prev) => (prev + 1) % HERO_MORPH_WORDS.length);
+    }, 2800);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <>
@@ -29,7 +46,14 @@ export default function HomePage() {
                 {SITE.brand} (<span className="tamil">{SITE.brandTamil}</span>) · {SITE.tagline}
               </span>
             </div>
-            <h1>Helping children and families flourish.</h1>
+            <h1>
+              Helping children and families{' '}
+              <span className="hero-morph-wrap">
+                <TextMorph className="text-morph-word">
+                  {HERO_MORPH_WORDS[wordIndex]}
+                </TextMorph>
+              </span>
+            </h1>
             <p className="hero-copy">
               MUGIZH brings together child development, parenting support, professional guidance,
               skill-building programmes and school partnerships — helping children and families grow

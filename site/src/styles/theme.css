@@ -521,6 +521,18 @@ p {
   margin-bottom: 1.8rem;
 }
 
+.hero-morph-wrap {
+  display: inline-block;
+  min-width: 6.2ch;
+}
+
+.text-morph-word {
+  color: var(--color-forest);
+  background: linear-gradient(transparent 78%, rgba(245, 158, 42, 0.34) 78%);
+  padding-inline: 2px;
+  white-space: nowrap;
+}
+
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
