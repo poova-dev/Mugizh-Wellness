@@ -25,3 +25,4 @@ npm run dev
 cd site
 npm run build
 ```
+# Mugizh-Wellness
