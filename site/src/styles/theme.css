@@ -1385,3 +1385,97 @@ p {
     animation: none;
   }
 }
+
+/* ===========================
+   Text Appear & Scroll Reveal
+   =========================== */
+.hero-tagline,
+.hero h1,
+.hero-copy,
+.hero-actions,
+.hero-trust,
+.hero-media,
+.page-hero .breadcrumbs,
+.page-hero .eyebrow,
+.page-hero h1,
+.page-hero p,
+.page-hero .btn {
+  animation: textAppear 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-tagline,
+.page-hero .breadcrumbs {
+  animation-delay: 0.08s;
+}
+
+.page-hero .eyebrow {
+  animation-delay: 0.14s;
+}
+
+.hero h1,
+.page-hero h1 {
+  animation-delay: 0.18s;
+}
+
+.hero-copy,
+.page-hero p {
+  animation-delay: 0.26s;
+}
+
+.hero-actions,
+.page-hero .btn {
+  animation-delay: 0.34s;
+}
+
+.hero-trust {
+  animation-delay: 0.42s;
+}
+
+.hero-media {
+  animation-delay: 0.22s;
+}
+
+@keyframes textAppear {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-tagline,
+  .hero h1,
+  .hero-copy,
+  .hero-actions,
+  .hero-trust,
+  .hero-media,
+  .page-hero .breadcrumbs,
+  .page-hero .eyebrow,
+  .page-hero h1,
+  .page-hero p,
+  .page-hero .btn {
+    animation: none;
+  }
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

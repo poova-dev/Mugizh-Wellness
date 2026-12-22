@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import Preloader from './components/Preloader';
+import ScrollReveal from './components/ScrollReveal';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Preloader />
+      <ScrollReveal />
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
