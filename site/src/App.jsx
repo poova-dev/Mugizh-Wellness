@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
+import Preloader from './components/Preloader';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -15,6 +16,7 @@ import TermsPage from './pages/TermsPage';
 export default function App() {
   return (
     <BrowserRouter>
+      <Preloader />
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
